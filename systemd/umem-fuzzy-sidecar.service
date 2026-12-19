@@ -1,0 +1,22 @@
+[Unit]
+Description=Search a tenant timeline with an in-memory FST and bounded Levenshtein distance.
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/umem-fuzzy-sidecar
+Environment=SIDECAR_KERNEL_URL=http://127.0.0.1:18791
+Environment=SIDECAR_LISTEN=127.0.0.1:28792
+Environment=SIDECAR_K=2
+Environment=SIDECAR_K_ADAPTIVE=0
+Environment=SIDECAR_MAX_RESULTS=50
+Environment=SIDECAR_SYNC_MS=2000
+# Set SIDECAR_TENANT and SIDECAR_KERNEL_TOKEN in the private file below.
+EnvironmentFile=%h/.config/umem-fuzzy-sidecar.env
+UMask=0077
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

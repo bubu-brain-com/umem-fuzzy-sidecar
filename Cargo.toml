@@ -1,0 +1,19 @@
+[package]
+name = "umem-fuzzy-sidecar"
+version = "0.3.0"
+edition = "2021"
+license = "MIT"
+description = "Search a tenant timeline with an in-memory FST and bounded Levenshtein distance."
+repository = "https://github.com/bubu-brain-com/umem-fuzzy-sidecar"
+publish = false
+
+[dependencies]
+fst = "0.4"
+levenshtein_automata = { version = "0.2", features = ["fst_automaton"] }
+tiny_http = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+minreq = { version = "2", features = ["json-using-serde"] }
+
+[profile.release]
+opt-level = 3
